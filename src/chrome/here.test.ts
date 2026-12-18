@@ -25,16 +25,18 @@ describe('the chain a site opens on', () => {
 
   it('ignores a stored chain that belongs to another tenant', async () => {
     expect(await open('zoo', 'lux')).toBe('zoo')
-    expect(await open('hanzo', 'pars')).toBe('hanzo')
+    expect(await open('hanzo', 'pars')).toBe('hanzo-testnet')
   })
 
   it('opens the tenant chain when nothing is stored', async () => {
     expect(await open('lux', null)).toBe('lux')
+    expect(await open('hanzo', null)).toBe('hanzo-testnet')
   })
 
   it('keeps a stored chain the site reads', async () => {
     expect(await open('zoo', 'zoo')).toBe('zoo')
     expect(await open('zoo', 'local-zoo')).toBe('local-zoo')
+    expect(await open('hanzo', 'hanzo')).toBe('hanzo')
   })
 
   it("ignores another tenant's loopback chain", async () => {

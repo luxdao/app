@@ -8,11 +8,12 @@ import { TENANTS } from './tenants'
  * chains are deliberately outside them, and reach a loopback address that no
  * gateway sits in front of.
  */
-const shipped = TENANTS.map((b) => b.venue)
+const shipped = TENANTS.flatMap((b) => [b.venue, ...(b.extra ?? [])])
 
 describe('the chains the three sites read', () => {
-  it('is one chain per site', () => {
-    expect(shipped.map((v) => v.id)).toEqual([96369, 200200, 36963])
+  it('opens each site on its active chain and preserves mainnet alongside testnet', () => {
+    expect(TENANTS.map((b) => b.venue.id)).toEqual([96369, 200200, 36962])
+    expect(shipped.map((v) => v.id)).toEqual([96369, 200200, 36962, 36963])
   })
 
   /**

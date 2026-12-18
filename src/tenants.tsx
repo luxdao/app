@@ -235,6 +235,27 @@ const ZOO_CHAIN: Venue = {
   },
 }
 
+const HANZO_TESTNET_CHAIN: Venue = {
+  id: 36962,
+  key: 'hanzo-testnet',
+  name: 'Hanzo Testnet',
+  symbol: hanzo.symbol,
+  rpc: 'https://api.hanzo-test.network/v1/chain/C/rpc',
+  explorer: 'https://explore.hanzo-test.network',
+  // From luxfi/standard deployments/gov-vote/36962.json and
+  // deployments/testnet/36962-hanzo-l1/{safe-v1.5.0,ai-poai}.json.
+  at: {
+    governor: '0xBb9bA1812E4B99De49F3728DcC1fE9B776019E6f',
+    timelock: '0xE3c88af10728A90506b02386e94B186e3C307039',
+    votes: '0xD03503D2A6d1c57160C625025fA6721BA953AC50',
+    karma: '0xD98b61477692754069E65917791A80354DF6036d',
+    ve: '0x45e6295398398c43B540300a299545253B30Af8A',
+    gauges: '0xcCC32ecB912C30f629948249e59DF79A8c754855',
+    safe: '0xcB744311d64427673840745C12b971D7dc3BCe84',
+    aiCoin: '0x061d0196eb2A057ffb15592628Df3b42616B420D',
+  },
+}
+
 const HANZO_CHAIN: Venue = {
   id: 36963,
   key: 'hanzo',
@@ -284,7 +305,8 @@ export const TENANTS: readonly Brand[] = [
     word: 'Hanzo Vote',
     mark: Hanzo,
     glyph: Hanzo,
-    venue: HANZO_CHAIN,
+    venue: HANZO_TESTNET_CHAIN,
+    extra: [HANZO_CHAIN],
     local: import.meta.env.DEV ? loop('hanzo', 36966, 9880, hanzo, '0x90c538BB0448d14948c2b48a0F0C16efc3F0FA9a') : undefined,
     icon: { svg: 'https://hanzo.ai/favicon.svg', touch: 'https://hanzo.ai/icon-180.png' },
     issuer: 'https://hanzo.id',
