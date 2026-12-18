@@ -15,7 +15,7 @@ describe('the tenants this repository builds', () => {
     expect(TENANTS.map((b) => [b.key, b.venue.key, b.venue.id])).toEqual([
       ['lux', 'lux', 96369],
       ['zoo', 'zoo', 200200],
-      ['hanzo', 'hanzo', 36963],
+      ['hanzo', 'hanzo-testnet', 36962],
     ])
   })
 

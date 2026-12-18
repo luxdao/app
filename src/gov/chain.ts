@@ -48,6 +48,7 @@ export type Slot =
   | 'roles'
   | 'safe'
   | 'didRegistry'
+  | 'aiCoin'
 
 export interface Venue {
   /** EIP-155 chain id, and the key every screen selects on. */

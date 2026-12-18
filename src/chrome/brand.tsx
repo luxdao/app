@@ -56,6 +56,8 @@ export interface Brand {
   readonly icon: { readonly svg: string; readonly touch: string }
   /** The chain this site opens on, declared with the site and nowhere else. */
   readonly venue: Venue
+  /** Additional public networks for this tenant (e.g. mainnet alongside testnet). */
+  readonly extra?: readonly Venue[]
   /**
    * The same tenant's chain on the machine running `pnpm dev`, and only there.
    * A tenant declares it under `import.meta.env.DEV`, which is a literal at

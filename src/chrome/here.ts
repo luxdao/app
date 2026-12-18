@@ -68,6 +68,6 @@ export const use = (): Venue => useSyncExternalStore(watch, here, here)
  * tenant's chain on the machine reading it, and no other tenant's.
  */
 export const roster = (): readonly Venue[] => {
-  const { venue, local } = brand()
-  return local ? [venue, local] : [venue]
+  const { venue, extra, local } = brand()
+  return [venue, ...(extra ?? []), ...(local ? [local] : [])]
 }
